@@ -3,7 +3,7 @@
 //! ```no_run
 //! # #[cfg(feature = "client")]
 //! # async fn run() -> Result<(), stegopay::Error> {
-//! let client = stegopay::Client::from_env()?; // STEGOPAY_API_KEY, STEGOPAY_API_URL
+//! let client = stegopay::Client::from_env()?; // STEGOPAY_API_KEY
 //! let p = client.create_payment(&stegopay::CreatePayment::usd("49.99").order_id("o_1")).await?;
 //! println!("send the customer to {}", p.checkout_url);
 //! # Ok(()) }

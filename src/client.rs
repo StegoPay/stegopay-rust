@@ -192,6 +192,9 @@ pub struct Withdrawal {
     pub created_at: Option<String>,
 }
 
+/// Used by [`Client::from_env`] when `STEGOPAY_API_URL` is unset or empty.
+pub const DEFAULT_BASE_URL: &str = "https://api.stegopay.com";
+
 fn env(k: &str) -> Option<String> {
     std::env::var(k).ok().filter(|v| !v.is_empty())
 }
@@ -229,13 +232,12 @@ impl Client {
         })
     }
 
-    /// Make a client from `STEGOPAY_API_KEY` and `STEGOPAY_API_URL`.
+    /// Make a client from `STEGOPAY_API_KEY`, and `STEGOPAY_API_URL` if set (default [`DEFAULT_BASE_URL`]).
     pub fn from_env() -> Result<Self, Error> {
         Self::new(
             env("STEGOPAY_API_KEY")
                 .ok_or_else(|| Error::Config("missing STEGOPAY_API_KEY".into()))?,
-            env("STEGOPAY_API_URL")
-                .ok_or_else(|| Error::Config("missing STEGOPAY_API_URL".into()))?,
+            env("STEGOPAY_API_URL").unwrap_or_else(|| DEFAULT_BASE_URL.into()),
         )
     }
 
