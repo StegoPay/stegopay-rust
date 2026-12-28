@@ -1,0 +1,12 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
+      - run: cargo fmt --check && cargo clippy --all-features --all-targets -- -D warnings
+      - run: cargo test --all-features && cargo test --no-default-features

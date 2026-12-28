@@ -1,0 +1,108 @@
+{
+  "secret": "wsec_vector_secret_0123456789abcdef",
+  "note": "HMAC-SHA256(secret, v1|withdrawal_id|asset|to|destination_tag|amount), lowercase hex. Made by the StegoPay engine (stego_core.auth).",
+  "cases": [
+    {
+      "withdrawal_id": "w_1001",
+      "asset": "USDT-TRON",
+      "to": "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE",
+      "destination_tag": null,
+      "amount": "25000000",
+      "canonical": "v1|w_1001|USDT-TRON|TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE||25000000",
+      "authorization": "23d7fd0a3c61631df9de0d9f5429cfd209b28922b66ff42753e8e1c2a3367009"
+    },
+    {
+      "withdrawal_id": "w_1002",
+      "asset": "XRP",
+      "to": "rPT1Sjq2YGrBMTttX4GZHjKu9dyfzbpAYe",
+      "destination_tag": 12345,
+      "amount": "1000000",
+      "canonical": "v1|w_1002|XRP|rPT1Sjq2YGrBMTttX4GZHjKu9dyfzbpAYe|12345|1000000",
+      "authorization": "1cb0e770ce59b6f718b07adca41f589ae6b3d3f4697502a3757264801fd070e4"
+    },
+    {
+      "withdrawal_id": "w-ü",
+      "asset": "ETH",
+      "to": "0x000000000000000000000000000000000000dEaD",
+      "destination_tag": 0,
+      "amount": "1",
+      "canonical": "v1|w-ü|ETH|0x000000000000000000000000000000000000dEaD|0|1",
+      "authorization": "92bc179269d870d19a04225239abdc697eafc3025aace777da759833232d7c39"
+    },
+    {
+      "withdrawal_id": "w_1004",
+      "asset": "BTC",
+      "to": "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
+      "destination_tag": null,
+      "amount": "123456789012345678901234567890",
+      "canonical": "v1|w_1004|BTC|bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq||123456789012345678901234567890",
+      "authorization": "2511557e344ba3e050b3a24fba9664d8ee81760ce494698262ba98e173149094"
+    }
+  ],
+  "invalid": [
+    {
+      "withdrawal_id": "w|1",
+      "asset": "ETH",
+      "to": "0xabc",
+      "destination_tag": null,
+      "amount": "1",
+      "why": "pipe in id"
+    },
+    {
+      "withdrawal_id": "w1",
+      "asset": "ETH",
+      "to": "0x abc",
+      "destination_tag": null,
+      "amount": "1",
+      "why": "space in address"
+    },
+    {
+      "withdrawal_id": "w1",
+      "asset": "ETH",
+      "to": "0xabc",
+      "destination_tag": null,
+      "amount": "0",
+      "why": "zero amount"
+    },
+    {
+      "withdrawal_id": "w1",
+      "asset": "ETH",
+      "to": "0xabc",
+      "destination_tag": null,
+      "amount": "01",
+      "why": "leading zero"
+    },
+    {
+      "withdrawal_id": "w1",
+      "asset": "ETH",
+      "to": "0xabc",
+      "destination_tag": null,
+      "amount": "1.5",
+      "why": "decimal amount"
+    },
+    {
+      "withdrawal_id": "w1",
+      "asset": "XRP",
+      "to": "r1",
+      "destination_tag": 4294967296,
+      "amount": "1",
+      "why": "tag over 32 bits"
+    },
+    {
+      "withdrawal_id": "",
+      "asset": "ETH",
+      "to": "0xabc",
+      "destination_tag": null,
+      "amount": "1",
+      "why": "empty id"
+    },
+    {
+      "withdrawal_id": "w1",
+      "asset": "ETH",
+      "to": "0xabc",
+      "destination_tag": -1,
+      "amount": "1",
+      "why": "negative tag"
+    }
+  ]
+}

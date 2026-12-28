@@ -128,7 +128,7 @@ async fn create_withdrawal_signs_the_request() {
     let body: serde_json::Value = serde_json::from_str(&rx.recv().unwrap().2).unwrap();
     let v: serde_json::Value = serde_json::from_str(
         &std::fs::read_to_string(format!(
-            "{}/../fixtures/withdrawal-vectors.json",
+            "{}/fixtures/withdrawal-vectors.json",
             env!("CARGO_MANIFEST_DIR")
         ))
         .unwrap(),

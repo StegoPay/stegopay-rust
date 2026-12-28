@@ -1,0 +1,16 @@
+{
+  "secret": "whsec_vector_secret_0123456789",
+  "tolerance_seconds": 300,
+  "cases": [
+    {
+      "body": "{\"event_id\":\"e1\",\"type\":\"payment.paid\",\"created_at\":\"2026-12-28T06:00:00Z\",\"data\":{\"payment_id\":\"pay_1\",\"order_id\":\"o1\",\"status\":\"paid\",\"amount_usd\":\"49.99\"}}",
+      "timestamp": 1798437600,
+      "signature": "55639c54bce49544c51fb9c7e9fe6f9fc5a87d4d2333f77df6d807acf0b19d94"
+    },
+    {
+      "body": "{\"event_id\":\"e2\",\"type\":\"ping\",\"created_at\":\"2026-12-28T06:00:00Z\",\"data\":{\"note\":\"café ✓\"}}",
+      "timestamp": 1798437601,
+      "signature": "cef27cf564e4dccaaac3d3612d4100e1a444ef13eaef571998fde4c751621fdb"
+    }
+  ]
+}

@@ -34,7 +34,7 @@ struct WVectors {
 }
 
 fn load<T: for<'a> Deserialize<'a>>(name: &str) -> T {
-    let p = format!("{}/../fixtures/{}", env!("CARGO_MANIFEST_DIR"), name);
+    let p = format!("{}/fixtures/{}", env!("CARGO_MANIFEST_DIR"), name);
     serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap()
 }
 
