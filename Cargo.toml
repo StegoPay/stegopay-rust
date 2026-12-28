@@ -1,0 +1,29 @@
+[package]
+name = "stegopay"
+version = "0.1.0"
+edition = "2021"
+description = "StegoPay API client: non-custodial crypto checkout, deposits and withdrawals. Verify webhooks and sign withdrawals."
+license = "MIT"
+repository = "https://github.com/StegoPay/sdk"
+homepage = "https://stegopay.com"
+documentation = "https://docs.rs/stegopay"
+readme = "README.md"
+keywords = ["crypto", "payments", "webhooks", "usdt", "checkout"]
+categories = ["api-bindings", "cryptography::cryptocurrencies"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE"]
+
+[features]
+default = ["client"]
+# The async HTTP client (reqwest + rustls). Turn off for webhook verification and withdrawal signing only.
+client = ["dep:reqwest"]
+
+[dependencies]
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"], optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
