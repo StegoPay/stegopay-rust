@@ -1,6 +1,6 @@
 [package]
 name = "stegopay"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "StegoPay API client: non-custodial crypto checkout, deposits and withdrawals. Verify webhooks and sign withdrawals."
 license = "MIT"

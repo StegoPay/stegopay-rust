@@ -82,6 +82,9 @@ pub struct CreatePayment {
     /// Limit the coins offered, e.g. `["USDT-TRON", "USDC-BASE"]`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub assets: Option<Vec<String>>,
+    /// See [`CreatePayment::appearance`].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub appearance: Option<serde_json::Value>,
 }
 
 impl CreatePayment {
@@ -110,6 +113,12 @@ impl CreatePayment {
     }
     pub fn assets<I: IntoIterator<Item = S>, S: Into<String>>(mut self, a: I) -> Self {
         self.assets = Some(a.into_iter().map(Into::into).collect());
+        self
+    }
+    /// How this checkout looks, on top of the design saved in the dashboard: `logo` (https URL), `accent` and
+    /// `background` (`"#rrggbb"`), `theme`, `font`, `radius` (0 to 24), `layout` and `panel`. `null` means the default.
+    pub fn appearance(mut self, look: serde_json::Value) -> Self {
+        self.appearance = Some(look);
         self
     }
 }

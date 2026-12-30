@@ -71,6 +71,16 @@ async fn create_payment_sends_key_and_body() {
     );
 }
 
+#[test]
+fn appearance_is_sent_only_when_set() {
+    let look = serde_json::json!({"accent": "#2340c7", "logo": null});
+    let p = CreatePayment::usd("1.00").appearance(look.clone());
+    assert_eq!(
+        serde_json::to_value(p).unwrap(),
+        serde_json::json!({"amount_usd": "1.00", "appearance": look})
+    );
+}
+
 #[tokio::test]
 async fn errors_read_detail_or_error() {
     for (reply, want) in [
