@@ -5,9 +5,9 @@ the keys. Async (reqwest + rustls).
 
 ```toml
 [dependencies]
-stegopay = "0.1"
+stegopay = "0.2"
 # just webhook verification and withdrawal signing, no HTTP client:
-# stegopay = { version = "0.1", default-features = false }
+# stegopay = { version = "0.2", default-features = false }
 ```
 
 Environment: `STEGOPAY_API_KEY`, `STEGOPAY_WEBHOOK_SECRET`, and `STEGOPAY_WITHDRAWAL_SECRET` if you send
@@ -19,6 +19,7 @@ use stegopay::{Client, CreatePayment, CreateWithdrawal};
 let client = Client::from_env()?;
 let p = client.create_payment(&CreatePayment::usd("49.99").order_id("o_1")).await?;
 // redirect the customer to p.checkout_url
+// optional: .appearance(serde_json::json!({"accent": "#2340c7", "theme": "dark"})) changes how this checkout looks
 
 let addr = client.deposit_address("user_42", "USDT-TRON").await?;
 let w = client.create_withdrawal(&CreateWithdrawal {
